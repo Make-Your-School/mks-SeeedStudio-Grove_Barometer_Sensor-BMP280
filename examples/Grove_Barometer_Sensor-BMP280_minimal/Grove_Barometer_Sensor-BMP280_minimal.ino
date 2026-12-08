@@ -63,14 +63,14 @@ void loop() {
     // Höhe in Metern aus dem Luftdruck berechnen
     float hoehe = barometer.calcAltitude(luftdruck);
 
-    Serial.print("Temperatur: ");
+    // Name:Wert, mit Komma getrennt - so versteht es auch der Serielle Plotter
+    Serial.print("Temperatur_°C:");
     Serial.print(temperatur);
-    Serial.print(" °C → Luftdruck: ");
+    Serial.print(",Luftdruck_Pa:");
     // ohne Nachkommastellen
     Serial.print(luftdruck, 0);
-    Serial.print(" Pa → Höhe: ");
-    Serial.print(hoehe);
-    Serial.println(" m");
+    Serial.print(",Höhe_m:");
+    Serial.println(hoehe);
 
     delay(1000);
 }
