@@ -36,36 +36,34 @@
 
 BMP280 bmp280;
 
-void setup()
-{
-  Serial.begin(115200);
-  if(!bmp280.init()){
-    Serial.println("Device error!");
-  }
+void setup() {
+    Serial.begin(115200);
+    if (!bmp280.init()) {
+        Serial.println("Device error!");
+    }
 }
 
-void loop()
-{
-  float pressure;
+void loop() {
+    float pressure;
 
-  //get and print temperatures
-  Serial.print("Temp: ");
-  Serial.print(bmp280.getTemperature());
-  // The unit for  Celsius because original arduino don't support speical symbols
-  Serial.println("C");
+    // Temperatur lesen und ausgeben
+    Serial.print("Temp: ");
+    Serial.print(bmp280.getTemperature());
+    // nur "C", da nicht jedes Programm das Grad-Zeichen anzeigen kann
+    Serial.println("C");
 
-  //get and print atmospheric pressure data
-  Serial.print("Pressure: ");
-  Serial.print(pressure = bmp280.getPressure());
-  Serial.println("Pa");
+    // Luftdruck lesen und ausgeben
+    Serial.print("Pressure: ");
+    Serial.print(pressure = bmp280.getPressure());
+    Serial.println("Pa");
 
-  //get and print altitude data
-  Serial.print("Altitude: ");
-  Serial.print(bmp280.calcAltitude(pressure));
-  Serial.println("m");
+    // Höhe aus dem Luftdruck berechnen und ausgeben
+    Serial.print("Altitude: ");
+    Serial.print(bmp280.calcAltitude(pressure));
+    Serial.println("m");
 
-  //add a line between output of different times.
-  Serial.println("\n");
+    // Leerzeile zwischen den Messungen
+    Serial.println("\n");
 
-  delay(1000);
+    delay(1000);
 }
