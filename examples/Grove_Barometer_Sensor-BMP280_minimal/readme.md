@@ -3,7 +3,7 @@
 Temperatur, Luftdruck und Höhe werden jede Sekunde angezeigt.
 
 - schließe den Sensor an einen der I2C Steckplätze auf dem Grove Shield an
-- installiere die benötigte Library (im Sketch eingebunden mit `Seeed_BMP280.h`)
+- installiere die Library `Grove - Barometer Sensor BMP280` mit dem Library-Manager
 - lade den Beispiel-Code auf den Arduino
 
 ## Serieller Monitor
