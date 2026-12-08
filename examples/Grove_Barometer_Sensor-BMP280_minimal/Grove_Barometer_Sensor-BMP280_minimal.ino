@@ -31,39 +31,46 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 #include "Seeed_BMP280.h"
 #include <Wire.h>
 
-BMP280 bmp280;
+BMP280 barometer;
 
 void setup() {
+    delay(500);
     Serial.begin(115200);
-    if (!bmp280.init()) {
-        Serial.println("Device error!");
+    unsigned long startZeit = millis();
+    while ((!Serial) && ((millis() - startZeit) < 6000)) {
+        // warte bis der computer sich mit dem Arduino Seriell verbunden hat.
+        // oder mache nach über 6s warten ohne Verbindung weiter.
+        1;
+    }
+    delay(500);
+    Serial.println("Grove_Barometer_Sensor-BMP280_minimal.ino");
+
+    // starte den Sensor. das ! bedeutet: wenn das nicht klappt..
+    if (!barometer.init()) {
+        Serial.println("Sensor nicht gefunden - prüfe die Verkabelung!");
     }
 }
 
 void loop() {
-    float pressure;
+    // Temperatur in °C lesen
+    float temperatur = barometer.getTemperature();
+    // Luftdruck in Pascal lesen
+    float luftdruck = barometer.getPressure();
+    // Höhe in Metern aus dem Luftdruck berechnen
+    float hoehe = barometer.calcAltitude(luftdruck);
 
-    // Temperatur lesen und ausgeben
-    Serial.print("Temp: ");
-    Serial.print(bmp280.getTemperature());
-    // nur "C", da nicht jedes Programm das Grad-Zeichen anzeigen kann
-    Serial.println("C");
-
-    // Luftdruck lesen und ausgeben
-    Serial.print("Pressure: ");
-    Serial.print(pressure = bmp280.getPressure());
-    Serial.println("Pa");
-
-    // Höhe aus dem Luftdruck berechnen und ausgeben
-    Serial.print("Altitude: ");
-    Serial.print(bmp280.calcAltitude(pressure));
-    Serial.println("m");
-
-    // Leerzeile zwischen den Messungen
-    Serial.println("\n");
+    Serial.print("Temperatur: ");
+    Serial.print(temperatur);
+    Serial.print(" °C → Luftdruck: ");
+    // ohne Nachkommastellen
+    Serial.print(luftdruck, 0);
+    Serial.print(" Pa → Höhe: ");
+    Serial.print(hoehe);
+    Serial.println(" m");
 
     delay(1000);
 }
