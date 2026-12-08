@@ -38,7 +38,7 @@ BMP280 bmp280;
 
 void setup()
 {
-  Serial.begin(9600);
+  Serial.begin(115200);
   if(!bmp280.init()){
     Serial.println("Device error!");
   }

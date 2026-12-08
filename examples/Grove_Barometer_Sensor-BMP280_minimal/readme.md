@@ -9,5 +9,5 @@ Temperatur, Luftdruck und Höhe werden jede Sekunde angezeigt.
 ## Serieller Monitor
 
 - öffne den Seriellen Monitor
-- stelle die Geschwindigkeit auf 9600 ein
+- stelle die Geschwindigkeit auf 115200 ein
 - dort erscheinen Temperatur (C), Luftdruck (Pa) und Höhe (m)
