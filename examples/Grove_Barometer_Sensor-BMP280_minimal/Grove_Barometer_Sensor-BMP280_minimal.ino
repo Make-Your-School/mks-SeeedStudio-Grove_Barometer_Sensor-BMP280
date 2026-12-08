@@ -1,3 +1,5 @@
+// minimal Beispiel für den Barometer Sensor BMP280.
+// für eine Anleitung schaue in die readme.md Datei.
 
 /*
  * bmp280_example.ino
