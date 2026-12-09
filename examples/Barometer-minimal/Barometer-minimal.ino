@@ -47,7 +47,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_Barometer_Sensor-BMP280_minimal.ino");
+    Serial.println("Barometer-minimal.ino");
 
     // starte den Sensor. das ! bedeutet: wenn das nicht klappt..
     if (!barometer.init()) {
