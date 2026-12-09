@@ -1,5 +1,6 @@
 // minimal Beispiel für den Barometer Sensor BMP280.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_Barometer_Sensor-BMP280
 
 /*
  * bmp280_example.ino
